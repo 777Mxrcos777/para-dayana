@@ -45,7 +45,7 @@
   .screen{
     position:absolute;inset:0;overflow-y:auto;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:.9rem;padding:1.5rem;text-align:center;
+    gap:.85rem;padding:1.5rem;text-align:center;
     opacity:0;transform:translateY(24px) scale(.97);
     pointer-events:none;
     transition:opacity .7s ease, transform .8s cubic-bezier(.2,.85,.3,1);
@@ -64,8 +64,9 @@
     filter:drop-shadow(0 6px 30px rgba(255,77,141,.35));
   }
   .hint{
-    font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+    font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;
     color:#e8b8ce;opacity:.65;font-weight:500;line-height:1.5;
+    max-width:min(88vw,400px);
   }
   .heart-btn{
     background:none;border:none;padding:0;cursor:pointer;
@@ -110,16 +111,17 @@
   .card-back-text{font-size:1.02rem;font-weight:600}
   .card-back-sub{font-size:.74rem;color:#ffd6e6;opacity:.85}
 
-  /* Polaroids interactivas */
+  /* Media (fotos y videos) */
   .polaroid-stage{
-    position:relative;width:min(74vw,270px);height:min(50vh,330px);
+    position:relative;width:min(74vw,270px);height:min(48vh,320px);
     display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
   }
   .polaroid{
     position:absolute;inset:0;margin:auto;width:100%;height:100%;
     perspective:1000px;
-    opacity:0;transform:scale(.85) rotate(0deg);pointer-events:none;
-    transition:opacity .45s ease, transform .45s cubic-bezier(.34,1.4,.64,1);
+    opacity:0;transform:scale(.88) rotate(-1deg);pointer-events:none;
+    transition:opacity .4s ease, transform .45s cubic-bezier(.34,1.4,.64,1);
   }
   .polaroid.active{opacity:1;transform:scale(1) rotate(-2.5deg);pointer-events:auto}
   .polaroid-inner{
@@ -137,16 +139,36 @@
   }
   .polaroid-front{padding:10px 10px 6px}
   .photo-wrap{
-    flex:1;width:100%;border-radius:3px;overflow:hidden;
-    background:linear-gradient(135deg,#ffd0e4,#ff4d8d);
+    position:relative;flex:1;width:100%;border-radius:3px;overflow:hidden;
+    background:radial-gradient(circle at 50% 40%, #ffd0e4, #ff4d8d);
     display:grid;place-items:center;
   }
   .photo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo-wrap video{width:100%;height:100%;object-fit:contain;background:#160810;display:block}
   .photo-wrap .fallback{font-size:3.2rem;color:#fff}
+  .play-overlay{
+    position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;
+    border:none;background:rgba(255,255,255,.92);color:#c2185b;
+    font-size:1.25rem;display:grid;place-items:center;cursor:pointer;
+    box-shadow:0 6px 24px rgba(0,0,0,.4);
+    transition:opacity .25s, transform .2s;
+    z-index:4;
+  }
+  .play-overlay:active{transform:scale(.9)}
+  .play-overlay.hidden{opacity:0;pointer-events:none;transform:scale(.85)}
+  .flip-btn{
+    position:absolute;top:18px;right:18px;z-index:5;
+    width:34px;height:34px;border-radius:50%;
+    border:1px solid rgba(74,29,51,.18);
+    background:rgba(255,255,255,.92);color:#c2185b;
+    font-size:.95rem;cursor:pointer;display:grid;place-items:center;
+    box-shadow:0 4px 14px rgba(0,0,0,.25);
+  }
+  .flip-btn:active{transform:scale(.9)}
   .polaroid-caption{
-    height:46px;display:grid;place-items:center;
+    height:44px;display:grid;place-items:center;
     font-family:'Playfair Display',serif;font-weight:600;
-    font-size:.95rem;color:#4a1d33;text-align:center;padding:0 6px;line-height:1.2;
+    font-size:.9rem;color:#4a1d33;text-align:center;padding:0 6px;line-height:1.2;
   }
   .polaroid-back{
     transform:rotateY(180deg);
@@ -154,22 +176,30 @@
   }
   .back-msg{
     font-family:'Playfair Display',serif;font-style:italic;
-    font-size:1rem;line-height:1.55;color:#4a1d33;text-align:center;
+    font-size:.98rem;line-height:1.55;color:#4a1d33;text-align:center;
   }
-  .back-heart{font-size:1.7rem;filter:drop-shadow(0 0 8px rgba(255,77,141,.5))}
-  .polaroid-nav{display:flex;align-items:center;gap:.8rem}
-  .nav-dot{
-    width:8px;height:8px;border-radius:50%;
-    background:rgba(255,255,255,.25);border:none;cursor:pointer;
-    transition:transform .2s, background .2s;
+  .back-heart{font-size:1.6rem;filter:drop-shadow(0 0 8px rgba(255,77,141,.5))}
+  .polaroid-nav{display:flex;align-items:center;gap:.9rem}
+  .media-counter{
+    font-size:.78rem;letter-spacing:.18em;color:#ffb3d1;font-weight:600;
+    min-width:74px;text-align:center;
   }
-  .nav-dot.active{background:#ff4d8d;transform:scale(1.35);box-shadow:0 0 10px rgba(255,77,141,.8)}
   .polaroid-arrow{
     background:rgba(255,255,255,.08);border:1px solid rgba(255,179,209,.25);
     color:#ffb3d1;width:36px;height:36px;border-radius:50%;
     font-size:1.1rem;cursor:pointer;display:grid;place-items:center;
   }
   .polaroid-arrow:active{transform:scale(.92)}
+  .dots{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:5px;
+    max-width:min(86vw,380px);padding:0 4px;
+  }
+  .nav-dot{
+    width:7px;height:7px;border-radius:50%;
+    background:rgba(255,255,255,.22);border:none;cursor:pointer;padding:0;
+    transition:transform .2s, background .2s;
+  }
+  .nav-dot.active{background:#ff4d8d;transform:scale(1.4);box-shadow:0 0 8px rgba(255,77,141,.8)}
 
   /* ¿Me quieres? */
   .question{
@@ -177,9 +207,7 @@
     font-size:clamp(1.7rem,7.5vw,2.3rem);font-weight:600;
     filter:drop-shadow(0 4px 24px rgba(255,77,141,.4));
   }
-  .love-area{
-    position:relative;width:min(88vw,400px);height:210px;margin:.3rem 0;
-  }
+  .love-area{position:relative;width:min(88vw,400px);height:210px;margin:.3rem 0}
   .love-btn{
     position:absolute;transform:translate(-50%,-50%);
     padding:.9rem 1.7rem;border-radius:100px;border:none;
@@ -248,7 +276,6 @@
   .typing::after{content:'|';color:#ff5c9a;margin-left:2px;animation:blink 1s step-end infinite}
   @keyframes blink{50%{opacity:0}}
 
-  /* Estallidos de corazones y confeti */
   .burst{
     position:fixed;z-index:80;pointer-events:none;font-size:22px;
     transform:translate(-50%,-50%);
@@ -322,19 +349,20 @@
         </div>
       </div>
     </div>
-    <button class="btn btn-next" id="nextBtn2">Ver nuestras fotos 📸</button>
+    <button class="btn btn-next" id="nextBtn2">Ver nuestros momentos 📸</button>
   </section>
 
-  <!-- 3. FOTOS POLAROID INTERACTIVAS -->
+  <!-- 3. MEDIA: FOTOS Y VIDEOS -->
   <section class="screen" id="s3">
-    <p class="eyebrow">Nosotros en fotos</p>
-    <div class="polaroid-stage" id="polaroidStage"></div>
+    <p class="eyebrow">Nuestros momentos</p>
+    <div class="polaroid-stage" id="mediaStage"></div>
     <div class="polaroid-nav">
-      <button class="polaroid-arrow" id="prevPhoto" aria-label="Anterior">‹</button>
-      <div id="dots" style="display:flex;gap:.5rem"></div>
-      <button class="polaroid-arrow" id="nextPhoto" aria-label="Siguiente">›</button>
+      <button class="polaroid-arrow" id="prevMedia" aria-label="Anterior">‹</button>
+      <span class="media-counter" id="mediaCounter">1 / 35</span>
+      <button class="polaroid-arrow" id="nextMedia" aria-label="Siguiente">›</button>
     </div>
-    <p class="hint">toca la foto para girarla · desliza para cambiar</p>
+    <div class="dots" id="mediaDots"></div>
+    <p class="hint">toca la foto o 💌 para girarla · en video toca ▶ · desliza para cambiar</p>
     <button class="btn" id="nextBtn3">Siguiente ❤️‍🩹</button>
   </section>
 
@@ -372,23 +400,45 @@
   const $ = id => document.getElementById(id);
 
   /* ============ PERSONALIZA AQUÍ ============ */
-  const FOTOS = [
-    {
-      src: 'foto1.jpg',
-      caption: 'Nuestro primer recuerdo',
-      back: 'Ese día supe que contigo todo sería distinto. ❤️‍🩹'
-    },
-    {
-      src: 'foto2.jpg',
-      caption: 'Contigo todo es mejor',
-      back: 'Gracias por cada risa y cada plan improvisado. ✨'
-    },
-    {
-      src: 'foto3.jpg',
-      caption: 'Mi lugar favorito eres tú',
-      back: 'No importa dónde, si es contigo está bien. 🥰'
-    }
+  /* TUS 35 ARCHIVOS (16 fotos .jpeg + 19 videos .mp4) */
+  const MEDIA = [
+    { type:'img',   src:'foto01.jpeg',  caption:'Nuestro primer recuerdo',   back:'Ese día supe que contigo todo sería distinto. ❤️‍🩹' },
+    { type:'img',   src:'foto02.jpeg',  caption:'Contigo todo es mejor',     back:'Gracias por cada risa y cada plan improvisado. ✨' },
+    { type:'video', src:'video01.mp4',  caption:'Un momento nuestro',        back:'Nunca me cansaré de escucharte reír. ❤️‍🩹' },
+    { type:'img',   src:'foto03.jpeg',  caption:'Mi lugar favorito eres tú', back:'No importa dónde, si es contigo está bien. 🥰' },
+    { type:'video', src:'video02.mp4',  caption:'Un pedacito de nosotros',   back:'Ojalá fueran siempre así los días. ❤️‍🩹' },
+    { type:'img',   src:'foto04.jpeg',  caption:'Esa sonrisa tuya',          back:'Tu sonrisa es mi parte favorita del día. 💗' },
+    { type:'video', src:'video03.mp4',  caption:'Recuerdo que guardo',       back:'Contigo hasta lo simple es especial. ✨' },
+    { type:'img',   src:'foto05.jpeg',  caption:'Nuestro momento',           back:'Me encanta cómo se ve todo cuando estás tú. ❤️‍🩹' },
+    { type:'video', src:'video04.mp4',  caption:'Momentito juntos',          back:'Quiero más días así contigo. 💕' },
+    { type:'img',   src:'foto06.jpeg',  caption:'Siempre tú',                back:'Eres mi persona favorita, Dayana. ❤️‍🩹' },
+    { type:'video', src:'video05.mp4',  caption:'Risas que no olvido',       back:'Tu risa es mi sonido favorito. 🎶' },
+    { type:'img',   src:'foto07.jpeg',  caption:'Un día bonito',             back:'Gracias por estar siempre. 💗' },
+    { type:'video', src:'video06.mp4',  caption:'Nuestro recuerdo',          back:'Cada video contigo vale oro. ✨' },
+    { type:'img',   src:'foto08.jpeg',  caption:'Contigo',                   back:'A tu lado todo tiene sentido. ❤️‍🩹' },
+    { type:'video', src:'video07.mp4',  caption:'Un instante feliz',         back:'Me haces muy feliz. 🥰' },
+    { type:'img',   src:'foto09.jpeg',  caption:'Mi favorita',               back:'Siempre serás mi favorita. 💕' },
+    { type:'video', src:'video08.mp4',  caption:'Ese momento',               back:'Quiero repetir esto mil veces. ❤️‍🩹' },
+    { type:'img',   src:'foto10.jpeg',  caption:'Nuestro rincón',            back:'Mi lugar seguro eres tú. 🏡' },
+    { type:'video', src:'video09.mp4',  caption:'Recuerdo especial',         back:'Lo guardo en el corazón. 💗' },
+    { type:'img',   src:'foto11.jpeg',  caption:'Juntos',                   back:'Juntos siempre se ve mejor. ✨' },
+    { type:'video', src:'video10.mp4',  caption:'Un día inolvidable',        back:'Ojalá muchos más así. ❤️‍🩹' },
+    { type:'img',   src:'foto12.jpeg',  caption:'Con mi persona',            back:'Gracias por existir, Dayana. 💗' },
+    { type:'video', src:'video11.mp4',  caption:'Momentos así',              back:'Mi parte favorita del día eres tú. 🥰' },
+    { type:'img',   src:'foto13.jpeg',  caption:'Nuestra foto',              back:'Me gusta todo lo que vivimos. ❤️‍🩹' },
+    { type:'video', src:'video12.mp4',  caption:'Un recuerdo más',           back:'Cada momento contigo suma. ✨' },
+    { type:'img',   src:'foto14.jpeg',  caption:'Ese día',                   back:'Un día que repetiría mil veces. 💕' },
+    { type:'video', src:'video13.mp4',  caption:'Nuestro video',             back:'Me encanta verte feliz. ❤️‍🩹' },
+    { type:'img',   src:'foto15.jpeg',  caption:'Siempre juntos',            back:'Contigo cualquier plan es buen plan. 🥰' },
+    { type:'video', src:'video14.mp4',  caption:'Un momento bonito',         back:'Lo bueno contigo se multiplica. ✨' },
+    { type:'img',   src:'foto16.jpeg',  caption:'Mi persona favorita',       back:'Te quiero, Dayana. ❤️‍🩹' },
+    { type:'video', src:'video15.mp4',  caption:'Para recordar',             back:'Siempre en mi memoria. 💗' },
+    { type:'video', src:'video16.mp4',  caption:'Un pedacito más',           back:'Me haces muy bien. ❤️‍🩹' },
+    { type:'video', src:'video17.mp4',  caption:'Momentito',                 back:'Lo guardo con cariño. 💕' },
+    { type:'video', src:'video18.mp4',  caption:'Nuestro recuerdo',          back:'Gracias por cada día. ✨' },
+    { type:'video', src:'video19.mp4',  caption:'Y esto también',            back:'Te quiero hoy, mañana y siempre. ❤️‍🩹' }
   ];
+
   const CONFIG = {
     finalMsg: 'Dayana, eres mi persona favorita.\nGracias por cada día, cada risa y cada plan.\n\nTe quiero hoy, mañana y siempre. ❤️‍🩹'
   };
@@ -475,34 +525,97 @@
     });
   });
 
-  $('nextBtn2').addEventListener('click', () => { show('s3'); buildPolaroids(); });
+  $('nextBtn2').addEventListener('click', () => {
+    show('s3');
+    buildDots();
+    renderMedia(0);
+  });
   $('nextBtn3').addEventListener('click', () => show('s4'));
 
-  /* --- Polaroids interactivas --- */
-  let currentPhoto = 0;
+  /* --- Media: fotos + videos --- */
+  let mediaIdx = 0;
   let suppressClickUntil = 0;
 
-  function buildPolaroids(){
-    const stage = $('polaroidStage');
-    const dots = $('dots');
-    stage.innerHTML = ''; dots.innerHTML = '';
+  function buildDots(){
+    const dots = $('mediaDots');
+    dots.innerHTML = '';
+    MEDIA.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.className = 'nav-dot';
+      b.setAttribute('aria-label', 'Recuerdo ' + (i + 1));
+      b.addEventListener('click', () => renderMedia(i));
+      dots.appendChild(b);
+    });
+  }
 
-    FOTOS.forEach((f, i) => {
-      const p = document.createElement('div');
-      p.className = 'polaroid' + (i === 0 ? ' active' : '');
+  function renderMedia(idx){
+    if (!MEDIA.length) return;
+    mediaIdx = (idx + MEDIA.length) % MEDIA.length;
+    const item = MEDIA[mediaIdx];
+    const stage = $('mediaStage');
+    stage.innerHTML = '';
 
-      const inner = document.createElement('div');
-      inner.className = 'polaroid-inner';
+    const p = document.createElement('div');
+    p.className = 'polaroid';
+    const inner = document.createElement('div');
+    inner.className = 'polaroid-inner';
 
-      // Frente
-      const front = document.createElement('div');
-      front.className = 'polaroid-face polaroid-front';
+    const front = document.createElement('div');
+    front.className = 'polaroid-face polaroid-front';
 
-      const wrap = document.createElement('div');
-      wrap.className = 'photo-wrap';
+    const wrap = document.createElement('div');
+    wrap.className = 'photo-wrap';
+
+    let videoEl = null;
+    const isVideo = item.type === 'video';
+
+    if (isVideo){
+      const v = document.createElement('video');
+      v.src = item.src;
+      v.preload = 'metadata';
+      v.playsInline = true;
+      v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', '');
+      if (item.poster) v.poster = item.poster;
+      wrap.appendChild(v);
+      videoEl = v;
+
+      const play = document.createElement('button');
+      play.className = 'play-overlay';
+      play.setAttribute('aria-label', 'Reproducir');
+      play.textContent = '▶';
+      wrap.appendChild(play);
+
+      play.addEventListener('click', e => {
+        e.stopPropagation();
+        if (v.paused){
+          v.controls = true;
+          const pr = v.play();
+          if (pr && pr.catch) pr.catch(() => {});
+        } else {
+          v.pause();
+        }
+      });
+
+      v.addEventListener('play', () => {
+        play.classList.add('hidden');
+        v.controls = true;
+      });
+      v.addEventListener('pause', () => {
+        if (!v.ended) play.classList.remove('hidden');
+      });
+      v.addEventListener('ended', () => {
+        v.controls = false;
+        play.classList.remove('hidden');
+        play.textContent = '↻';
+      });
+
+      wrap.addEventListener('click', e => e.stopPropagation());
+    } else {
       const img = new Image();
-      img.src = f.src;
-      img.alt = f.caption;
+      img.src = item.src;
+      img.alt = item.caption || '';
+      img.loading = 'lazy';
       img.onerror = () => {
         img.remove();
         const fb = document.createElement('div');
@@ -511,89 +624,89 @@
         wrap.appendChild(fb);
       };
       wrap.appendChild(img);
+    }
 
-      const cap = document.createElement('div');
-      cap.className = 'polaroid-caption';
-      cap.textContent = f.caption;
+    const cap = document.createElement('div');
+    cap.className = 'polaroid-caption';
+    cap.textContent = item.caption || '';
 
-      front.appendChild(wrap);
-      front.appendChild(cap);
+    front.appendChild(wrap);
+    front.appendChild(cap);
 
-      // Reverso
-      const back = document.createElement('div');
-      back.className = 'polaroid-face polaroid-back';
-      const backMsg = document.createElement('div');
-      backMsg.className = 'back-msg';
-      backMsg.textContent = f.back;
-      const backHeart = document.createElement('div');
-      backHeart.className = 'back-heart';
-      backHeart.textContent = '❤️‍🩹';
-      back.appendChild(backMsg);
-      back.appendChild(backHeart);
-
-      inner.appendChild(front);
-      inner.appendChild(back);
-
-      inner.addEventListener('click', () => {
-        if (performance.now() < suppressClickUntil) return;
-        inner.classList.toggle('flipped');
-        if (inner.classList.contains('flipped')){
-          const r = p.getBoundingClientRect();
-          burstHearts(r.left + r.width/2, r.top + r.height/2, 4);
-        }
-      });
-
-      p.appendChild(inner);
-      stage.appendChild(p);
-
-      const dot = document.createElement('button');
-      dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
-      dot.setAttribute('aria-label', 'Foto ' + (i + 1));
-      dot.addEventListener('click', () => goPhoto(i));
-      dots.appendChild(dot);
+    const flipBtn = document.createElement('button');
+    flipBtn.className = 'flip-btn';
+    flipBtn.setAttribute('aria-label', 'Ver mensaje');
+    flipBtn.textContent = '💌';
+    flipBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      flip();
     });
-    currentPhoto = 0;
+    front.appendChild(flipBtn);
+
+    const back = document.createElement('div');
+    back.className = 'polaroid-face polaroid-back';
+    const bm = document.createElement('div');
+    bm.className = 'back-msg';
+    bm.textContent = item.back || '❤️‍🩹';
+    const bh = document.createElement('div');
+    bh.className = 'back-heart';
+    bh.textContent = '❤️‍🩹';
+    back.appendChild(bm);
+    back.appendChild(bh);
+
+    inner.appendChild(front);
+    inner.appendChild(back);
+    p.appendChild(inner);
+
+    function flip(){
+      inner.classList.toggle('flipped');
+      if (inner.classList.contains('flipped')){
+        if (videoEl && !videoEl.paused) videoEl.pause();
+        const r = p.getBoundingClientRect();
+        burstHearts(r.left + r.width/2, r.top + r.height/2, 3);
+      }
+    }
+
+    p.addEventListener('click', () => {
+      if (performance.now() < suppressClickUntil) return;
+      if (isVideo && !inner.classList.contains('flipped')) return;
+      flip();
+    });
+
+    stage.appendChild(p);
+    requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add('active')));
+
+    $('mediaCounter').textContent = (mediaIdx + 1) + ' / ' + MEDIA.length;
+    document.querySelectorAll('#mediaDots .nav-dot').forEach((d, i) => {
+      d.classList.toggle('active', i === mediaIdx);
+    });
   }
 
-  function goPhoto(idx){
-    const items = document.querySelectorAll('.polaroid');
-    const dots = document.querySelectorAll('.nav-dot');
-    if (!items.length) return;
-    currentPhoto = (idx + items.length) % items.length;
-    items.forEach((el, i) => {
-      el.classList.toggle('active', i === currentPhoto);
-      const inner = el.querySelector('.polaroid-inner');
-      if (inner) inner.classList.remove('flipped');
-    });
-    dots.forEach((el, i) => el.classList.toggle('active', i === currentPhoto));
-  }
+  $('prevMedia').addEventListener('click', () => renderMedia(mediaIdx - 1));
+  $('nextMedia').addEventListener('click', () => renderMedia(mediaIdx + 1));
 
-  $('prevPhoto').addEventListener('click', () => goPhoto(currentPhoto - 1));
-  $('nextPhoto').addEventListener('click', () => goPhoto(currentPhoto + 1));
-
-  // swipe
   let touchX = 0, touchY = 0;
-  const stage = $('polaroidStage');
-  stage.addEventListener('touchstart', e => {
+  const stageEl = $('mediaStage');
+  stageEl.addEventListener('touchstart', e => {
     touchX = e.touches[0].clientX;
     touchY = e.touches[0].clientY;
   }, {passive: true});
-  stage.addEventListener('touchend', e => {
+  stageEl.addEventListener('touchend', e => {
     const dx = e.changedTouches[0].clientX - touchX;
     const dy = e.changedTouches[0].clientY - touchY;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){
-      goPhoto(currentPhoto + (dx < 0 ? 1 : -1));
+      renderMedia(mediaIdx + (dx < 0 ? 1 : -1));
       suppressClickUntil = performance.now() + 380;
     }
   }, {passive: true});
 
-  /* --- Pantalla ¿Me quieres? --- */
+  /* --- ¿Me quieres? --- */
   const yesBtn = $('yesBtn');
   const noBtn = $('noBtn');
   const question = $('question');
   const loveHint = $('loveHint');
 
-  let yesStage = 0;      // 0 inicial, 1 confirmación, 2 hecho
+  let yesStage = 0;
   let prankLock = false;
   let dodges = 0;
   const noPositions = [[15,16],[85,16],[15,84],[85,84],[50,10],[50,90]];
@@ -685,7 +798,7 @@
     else dodge();
   });
 
-  /* --- Juego: atrapa corazones --- */
+  /* --- Juego --- */
   const MAX_CAUGHT = 10;
   let caught = 0, gameRunning = false;
 
@@ -761,7 +874,6 @@
     }, 30);
   }
 
-  /* --- Confeti --- */
   function launchConfetti(){
     const colors = ['#ff4d8d','#ffb3d1','#ffd6a5','#ffffff','#c77dff','#ff8fab'];
     for (let i = 0; i < 90; i++){
